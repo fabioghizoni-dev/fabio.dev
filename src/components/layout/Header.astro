@@ -11,7 +11,7 @@ const classes = {
     "no-transition fixed z-50 mb-6 hidden w-full p-2 transition duration-500 ease-in-out",
   ),
   header: removeSpaces(
-    `bg-gray-default relative mx-auto flex max-w-7xl items-center justify-between gap-6 rounded-full border 
+    `bg-gray-default relative mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full border 
       border-white/35 px-4 py-2`,
   ),
 };
@@ -25,7 +25,7 @@ const showChristmasLights = month === 11 || month === 0;
     {showChristmasLights && <ChristmasLights />}
     <Logo />
     <Menu />
-    <div class="ml-auto flex items-center gap-2 max-md:order-1 max-md:gap-6">
+    <div class="flex items-center gap-2 max-md:order-1 ml-auto">
       <SwitchTheme />
       <SwitchLang />
     </div>

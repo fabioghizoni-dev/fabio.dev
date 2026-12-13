@@ -26,25 +26,23 @@ const role = components?.hero?.badge ?? "Full Stack Engineer | AI Engineer";
       Fábio Ghizoni
     </h1>
 
-    <div class="flex flex-col items-center gap-2 lg:flex-row lg:items-center lg:gap-3">
-      <span class="grid size-10 shrink-0 place-items-center rounded-full border border-white/35 bg-gray-default">
+    <div class="rounded-xl border border-white/35 bg-gray-default px-4 py-2.5 text-center lg:text-left">
+      <div class="flex items-center justify-center gap-2 lg:justify-start">
         <Icon
           name="material-symbols:code-rounded"
           aria-hidden="true"
-          class="size-4.5 text-purple-default"
+          class="size-4.5 shrink-0 text-purple-default"
         />
-      </span>
-      <div class="min-w-0">
         <p
           class="font-space-grotesk text-lg font-bold text-gray-default dark:text-white/85 lg:text-xl"
           data-i18n="components.hero.badge"
         >
           {role}
         </p>
-        <p class="mt-0.5 font-cascadia-code text-xs font-semibold text-gray-default dark:text-white/60">
-          Astro ᝰ React ᝰ TypeScript ᝰ Node.js
-        </p>
       </div>
+      <p class="mt-1 font-cascadia-code text-xs font-semibold text-gray-default dark:text-white/60">
+        Astro ᝰ React ᝰ TypeScript ᝰ Node.js
+      </p>
     </div>
 
     <div class="relative">

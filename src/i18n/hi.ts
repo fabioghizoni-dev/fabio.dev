@@ -35,7 +35,7 @@ export const hi = {
     },
     hero: {
       greeting: "मैं हूँ",
-      badge: "फुल-स्टैक डेवलपर",
+      badge: "फुल-स्टैक इंजीनियर | एआई इंजीनियर",
       available: "उपलब्ध",
       cvDownload: "सीवी डाउनलोड करें",
     },

@@ -35,7 +35,7 @@ export const ja = {
     },
     hero: {
       greeting: "私は",
-      badge: "フルスタック開発者",
+      badge: "フルスタックエンジニア | AIエンジニア",
       available: "募集中",
       cvDownload: "履歴書をダウンロード",
     },

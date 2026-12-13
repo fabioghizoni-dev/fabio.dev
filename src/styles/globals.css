@@ -129,6 +129,8 @@
   /* animations */
   --animate-draw: draw 4s ease-in-out forwards;
   --animate-spin-slow: spin 16s linear infinite;
+  --animate-orbit: orbit 48s linear infinite;
+  --animate-orbit-reverse: orbit 48s linear infinite reverse;
   --animate-height: height 0.4s linear forwards;
   --animate-show: show 0.2s ease-in-out forwards;
   --animate-hide: hide 0.2s ease-in-out forwards;

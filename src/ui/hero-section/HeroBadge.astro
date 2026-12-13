@@ -1,6 +1,7 @@
 ---
-import cn from "@/utils";
+import { DEFAULT_LANGUAGE, dict } from "@/i18n";
 import { getCvUrl } from "@/lib/cv";
+import cn from "@/utils";
 import { Icon } from "astro-icon/components";
 
 interface Props {
@@ -9,19 +10,24 @@ interface Props {
 
 const { class: className = "" } = Astro.props as Props;
 const cvUrl = await getCvUrl();
+const hero = dict[DEFAULT_LANGUAGE].components?.hero;
+const available = hero?.available ?? "Disponível";
 const baseClass =
-  "flex flex-col sm:flex-row text-nowrap justify-center items-stretch gap-4";
+  "flex flex-row flex-wrap text-balance justify-center items-center gap-3";
 ---
 
 <div class={cn(baseClass, className)}>
-  <div class="from-purple-default to-purple-blue border-gray-default/20 flex items-center justify-center gap-1 rounded-full border-2 bg-linear-to-r px-6 py-2 dark:border-none">
+  <div class="from-purple-default to-purple-blue border-gray-default/20 flex items-center justify-center gap-1.5 rounded-full border-2 bg-linear-to-r px-4 py-1.5 text-sm dark:border-none">
     <Icon
       name="material-symbols:star-rounded"
       aria-hidden="true"
-      class="h-6 w-6 animate-pulse text-yellow-400 brightness-200 motion-reduce:animate-none"
+      class="size-4 animate-pulse text-yellow-400 brightness-200 motion-reduce:animate-none"
     />
-    <span class="font-cascadia-code mt-0.5 text-white">
-      <span data-i18n="components.hero.badge">Desenvolvedor Full-Stack</span>
+    <span
+      class="font-cascadia-code mt-0.5 whitespace-nowrap text-white"
+      data-i18n="components.hero.available"
+    >
+      {available}
     </span>
   </div>
   <a
@@ -29,9 +35,9 @@ const baseClass =
     download="cv-fabio.pdf"
     aria-label="Baixar CV"
     data-i18n-attr="aria-label:components.hero.cvDownload"
-    class="bg-purple-blue font-cascadia-code border-gray-default/20 animate-pulse-border flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 px-6 py-2 font-bold text-white transition-opacity duration-300 ease-in-out hover:opacity-80 motion-reduce:animate-none dark:border-none"
+    class="bg-purple-blue font-cascadia-code border-gray-default/20 animate-pulse-border flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 px-4 py-1.5 text-sm font-bold whitespace-nowrap text-white transition-opacity duration-300 ease-in-out hover:opacity-80 motion-reduce:animate-none dark:border-none"
   >
     <span data-i18n="components.hero.cvDownload">Baixar CV</span>
-    <Icon name="material-symbols:download" aria-hidden="true" class="h-6 w-6" />
+    <Icon name="material-symbols:download" aria-hidden="true" class="size-4" />
   </a>
 </div>

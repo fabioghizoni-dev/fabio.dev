@@ -1,3 +1,9 @@
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes show {
   0% {
     width: 0;

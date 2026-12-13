@@ -7,7 +7,7 @@ export default {
   country: "Brasil",
   location: "Paraná",
   name,
-  position: "Full-Stack Developer",
+  position: "Full Stack Engineer | AI Engineer",
   completeName: `${name} Oderdenge Ghizoni`,
   socials: {
     x: "@FGhizoni28539",

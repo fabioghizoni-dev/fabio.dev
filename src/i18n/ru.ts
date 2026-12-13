@@ -35,7 +35,7 @@ export const ru = {
     },
     hero: {
       greeting: "Я",
-      badge: "Full-Stack разработчик",
+      badge: "Full-Stack инженер | Инженер ИИ",
       available: "Открыт",
       cvDownload: "Скачать резюме",
     },

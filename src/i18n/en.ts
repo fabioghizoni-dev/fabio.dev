@@ -35,7 +35,7 @@ export const en = {
     },
     hero: {
       greeting: "I'm",
-      badge: "Full-Stack Developer",
+      badge: "Full Stack Engineer | AI Engineer",
       available: "Open to work",
       cvDownload: "Download CV",
     },

@@ -35,7 +35,7 @@ export const ko = {
     },
     hero: {
       greeting: "저는",
-      badge: "풀스택 개발자",
+      badge: "풀스택 엔지니어 | AI 엔지니어",
       available: "가능",
       cvDownload: "이력서 다운로드",
     },

@@ -10,27 +10,24 @@ interface Props {
 const { class: className = "" } = Astro.props as Props;
 
 const components = dict[DEFAULT_LANGUAGE].components;
-const role = components?.hero?.badge ?? "Full-Stack Developer";
+const role = components?.hero?.badge ?? "Full Stack Engineer | AI Engineer";
 ---
 
-<div class:list={["relative h-full w-full", className]}>
-  <div class="relative flex flex-col justify-center items-center lg:items-start gap-4 lg:gap-8 h-full lg:text-left text-center">
-    <div class="relative">
-      <h1 class="flex flex-col items-center lg:items-start gap-2">
-        <span
-          data-i18n="components.hero.greeting"
-          class="font-cascadia-code font-bold text-gray-default lg:text-[0.625rem] dark:text-white/65 text-xs uppercase tracking-[0.35em]"
-        >
-          Olá, eu sou
-        </span>{" "}
-        <span class="inline-flex flex-col bg-clip-text bg-linear-to-br from-white to-white/35 font-black text-transparent text-6xl leading-[0.92] tracking-tight">
-          <span>Fábio</span> <span>Ghizoni</span>
-        </span>
-      </h1>
-    </div>
+<div class:list={["relative h-full w-full min-w-0", className]}>
+  <div class="relative flex h-full flex-col items-center justify-center gap-4 text-center lg:items-start lg:gap-6 lg:text-left">
+    <span
+      data-i18n="components.hero.greeting"
+      class="font-cascadia-code text-xs font-bold uppercase tracking-[0.35em] text-gray-default dark:text-white/65 lg:text-[0.625rem]"
+    >
+      Olá, eu sou
+    </span>
 
-    <div class="relative flex justify-center lg:justify-start items-center gap-3">
-      <span class="place-items-center grid bg-gray-default border border-white/35 rounded-full size-10 shrink-0">
+    <h1 class="bg-clip-text bg-linear-to-br from-gray-default to-gray-default/70 text-transparent font-black text-5xl leading-[0.95] tracking-tight text-balance sm:text-6xl lg:text-7xl lg:whitespace-nowrap xl:text-[5.5rem] dark:from-white dark:to-white/60">
+      Fábio Ghizoni
+    </h1>
+
+    <div class="flex flex-col items-center gap-2 lg:flex-row lg:items-center lg:gap-3">
+      <span class="grid size-10 shrink-0 place-items-center rounded-full border border-white/35 bg-gray-default">
         <Icon
           name="material-symbols:code-rounded"
           aria-hidden="true"
@@ -39,14 +36,12 @@ const role = components?.hero?.badge ?? "Full-Stack Developer";
       </span>
       <div class="min-w-0">
         <p
-          class="font-space-grotesk font-bold text-gray-default dark:text-white/80 lg:text-base text-lg"
+          class="font-space-grotesk text-lg font-bold text-gray-default dark:text-white/85 lg:text-xl"
           data-i18n="components.hero.badge"
         >
           {role}
         </p>
-        <p
-          class="mt-0.5 font-cascadia-code font-semibold text-[0.75rem] text-gray-default dark:text-white/80"
-        >
+        <p class="mt-0.5 font-cascadia-code text-xs font-semibold text-gray-default dark:text-white/60">
           Astro ᝰ React ᝰ TypeScript ᝰ Node.js
         </p>
       </div>

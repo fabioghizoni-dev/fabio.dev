@@ -8,6 +8,8 @@ interface Props extends astroHTML.JSX.HTMLAttributes {
   text?: string;
   /** Turns the animation on or off. */
   isAnimated?: boolean;
+  /** Renders the rotating text ring around the image. */
+  withText?: boolean;
   alt?: string;
   class?: astroHTML.JSX.HTMLAttributes["class"];
   svgViewBox?: astroHTML.JSX.SVGAttributes["viewBox"];
@@ -17,6 +19,7 @@ interface Props extends astroHTML.JSX.HTMLAttributes {
 
 const {
   isAnimated,
+  withText = true,
   class: className,
   id = "circular-logo",
   circularTextClass = "",
@@ -49,7 +52,7 @@ const circularTextFinalClass = cn(
     aria-hidden="true"
     focusable="false"
     class={cn(
-      `${circularTextFinalClass} ${isAnimated ? "animate-spin-slow group-hover:pause motion-reduce:animate-none" : ""}`,
+      `${withText ? circularTextFinalClass : "hidden"} ${isAnimated ? "animate-spin-slow group-hover:pause motion-reduce:animate-none" : ""}`,
     )}
   >
     <path

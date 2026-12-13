@@ -35,7 +35,7 @@ export const zh = {
     },
     hero: {
       greeting: "我是",
-      badge: "全栈开发者",
+      badge: "全栈工程师 | AI 工程师",
       available: "可合作",
       cvDownload: "下载简历",
     },

@@ -35,7 +35,7 @@ export const pt = {
     },
     hero: {
       greeting: "Olá, eu sou",
-      badge: "Desenvolvedor Full-Stack",
+      badge: "Engenheiro Full Stack | Engenheiro de IA",
       available: "Disponível",
       cvDownload: "Baixar CV",
     },

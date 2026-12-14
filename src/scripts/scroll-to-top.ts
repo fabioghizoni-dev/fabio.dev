@@ -35,12 +35,18 @@ const hideArrow = (element: HTMLElement, animate: boolean): void => {
   }
 };
 
+const isNearBottom = (): boolean =>
+  window.innerHeight + window.scrollY >=
+  document.documentElement.scrollHeight - 80;
+
 const syncArrow = (animate: boolean): void => {
   const element = getArrow();
   if (!element) return;
 
-  if (window.scrollY > 300 && !isVisible) showArrow(element, animate);
-  else if (window.scrollY <= 300 && isVisible) hideArrow(element, animate);
+  const shouldShow = window.scrollY > 300 && !isNearBottom();
+
+  if (shouldShow && !isVisible) showArrow(element, animate);
+  else if (!shouldShow && isVisible) hideArrow(element, animate);
 };
 
 addEventListener("scroll", () => syncArrow(true), { passive: true });

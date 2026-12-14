@@ -36,13 +36,14 @@ const externalLink = { target: "_blank", rel: "noopener noreferrer" } as const;
 ---
 
 <div
+  data-project-card
   class={cn(
     "group relative flex bg-transparent shadow-purple-950/5 shadow-xl dark:shadow-purple-950/20 rounded-xl h-full overflow-hidden",
     className,
   )}
 >
   <div
-    class="absolute inset-0 bg-progress-gradient opacity-0 group-hover:opacity-100 rounded-xl transition-opacity animate-spin-gradient duration-300 motion-reduce:animate-none"
+    class="absolute inset-0 bg-progress-gradient opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 rounded-xl transition-opacity animate-spin-gradient duration-300 motion-reduce:animate-none"
     aria-hidden="true"
   ></div>
 

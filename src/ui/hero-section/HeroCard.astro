@@ -26,7 +26,7 @@ const role = components?.hero?.badge ?? "Full Stack Engineer | AI Engineer";
       Fábio Ghizoni
     </h1>
 
-    <div class="bg-gray-default my-4 px-4 py-2.5 border border-white/35 rounded-md lg:text-left text-center">
+    <div class="bg-gray-default my-4 px-4 py-2.5 border border-white/35 rounded-md lg:text-left text-center w-full max-w-4xl">
       <div class="flex justify-center lg:justify-start items-center gap-2">
         <Icon
           name="material-symbols:code-rounded"
@@ -34,22 +34,29 @@ const role = components?.hero?.badge ?? "Full Stack Engineer | AI Engineer";
           class="size-4.5 text-purple-default shrink-0"
         />
         <p
-          class="font-space-grotesk font-bold text-gray-default dark:text-white/85 text-lg lg:text-xl"
+          class="font-space-grotesk font-bold text-gray-default dark:text-white/85 text-sm sm:text-base lg:text-xl text-balance"
           data-i18n="components.hero.badge"
         >
           {role}
         </p>
       </div>
-      <p class="mt-1 font-cascadia-code font-semibold text-gray-default dark:text-white/60 text-xs">
-        {["Astro", "React", "Typescript", "Node.js", "Tailwind CSS"].map((tech, index, arr) => (
-          <>
-            {tech}
-            {index < arr.length - 1 && (
-              <span class="text-purple-default">{" ⟡ "}</span>
-            )}
-          </>
-        ))}
-      </p>
+      <div class="mt-1 flex flex-wrap justify-center sm:gap-x-1.5 gap-x-3 gap-y-0.5 font-cascadia-code font-semibold text-gray-default dark:text-white/60 text-xs lg:justify-start">
+        {["Astro", "React", "Typescript", "Node.js", "Tailwind CSS"].map(
+          (tech, index, arr) => (
+            <span class="inline-flex items-center gap-1.5">
+              {tech}
+              {index < arr.length - 1 && (
+                <span
+                  class="text-purple-default hidden sm:inline"
+                  aria-hidden="true"
+                >
+                  ⟡
+                </span>
+              )}
+            </span>
+          ),
+        )}
+      </div>
     </div>
 
     <div class="relative">

@@ -13,10 +13,10 @@ const anchorClass = removeSpaces(
 );
 ---
 
-<footer class="text-gray-default mt-6 flex min-h-10 w-full items-center justify-center px-8 py-4 text-center dark:text-white">
-  <p class="flex flex-wrap items-center justify-center gap-x-1 font-space-grotesk text-base md:text-lg">
-    <span>&copy; {date.getFullYear()}</span>
-    <span class="sr-only">- Author:</span>
+<footer class="text-gray-default mt-6 flex min-h-10 w-full items-center justify-center px-8 py-4 pb-20 text-center dark:text-white md:pb-4">
+  <p class="font-space-grotesk text-base md:text-lg">
+    <span>&copy; {date.getFullYear()}</span>{" "}
+    <span class="sr-only">- Author:</span>{" "}
     <a
       target="_blank"
       rel="noopener noreferrer"
@@ -24,15 +24,15 @@ const anchorClass = removeSpaces(
       class={anchorClass}
     >
       Fábio Ghizoni.
-    </a>
-    <span data-i18n="components.footer.rights">{rights}</span>
+    </a>{" "}
+    <span data-i18n="components.footer.rights">{rights}</span>{" "}
     <a
       target="_blank"
       rel="noopener noreferrer"
       href="https://astro.build/"
       class={removeSpaces(
         `bg-linear-to-r from-black/80 to-white/40 bg-clip-text text-transparent hover:opacity-60 dark:from-white/80 
-          dark:to-black/40 transition-opacity duration-200 ease-in-out`,
+          dark:to-black/40 transition-opacity duration-200 ease-in-out whitespace-nowrap`,
       )}
     >
       astro

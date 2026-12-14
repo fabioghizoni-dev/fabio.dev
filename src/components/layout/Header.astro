@@ -1,0 +1,35 @@
+---
+import ChristmasLights from "@/ui/header/ChristmasLights.astro";
+import Menu from "@/ui/header/Menu.astro";
+import Logo from "@/ui/Logo.astro";
+import SwitchLang from "@/ui/SwitchLang.astro";
+import SwitchTheme from "@/ui/SwitchTheme.astro";
+import { removeSpaces } from "@/utils";
+
+const classes = {
+  divHeader: removeSpaces(
+    "no-transition fixed z-50 mb-6 hidden w-full p-2 transition duration-500 ease-in-out",
+  ),
+  header: removeSpaces(
+    `bg-gray-default relative mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full border 
+      border-white/35 px-4 py-2`,
+  ),
+};
+
+const month = new Date().getMonth();
+const showChristmasLights = month === 11 || month === 0;
+---
+
+<div id="div-header" class={classes.divHeader}>
+  <header id="header" class={classes.header}>
+    {showChristmasLights && <ChristmasLights />}
+    <Logo />
+    <Menu />
+    <div class="flex items-center gap-2 max-md:order-1 ml-auto">
+      <SwitchTheme />
+      <SwitchLang />
+    </div>
+  </header>
+</div>
+
+<script src="../../scripts/header.ts"></script>

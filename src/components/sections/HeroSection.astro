@@ -1,0 +1,125 @@
+---
+import CircularImg from "@/ui/hero-section/CircularImg.astro";
+import HeroCard from "@/ui/hero-section/HeroCard.astro";
+import PatternBg from "@/ui/PatternBg.astro";
+import { removeSpaces } from "@/utils";
+import { technologiesData } from "@constants";
+import { Icon } from "astro-icon/components";
+
+const heroClass = removeSpaces(
+  `relative flex h-fit min-h-screen w-full flex-col items-center justify-center overflow-x-clip px-2 pt-28 pb-16`,
+);
+
+const techNames = ["Astro", "React", "Typescript", "Node.js", "Tailwind CSS"];
+const techs = techNames.flatMap((name) => {
+  const tech = technologiesData.find(
+    (item) => item.name.toLowerCase() === name.toLowerCase(),
+  );
+  return tech ? [tech] : [];
+});
+
+const techColor: Record<string, string> = {
+  Astro: "text-purple-500",
+  "Node.js": "text-green-500",
+};
+
+const orbits = [
+  {
+    rotate: 38,
+    duration: 14000,
+    phase: 0,
+    radiusX: "14rem",
+    radiusY: "6rem",
+    items: techs.slice(0, 2),
+  },
+  {
+    rotate: -38,
+    duration: 24000,
+    phase: 140,
+    radiusX: "14rem",
+    radiusY: "6rem",
+    items: techs.slice(2, 4),
+  },
+  {
+    rotate: 0,
+    duration: 18000,
+    phase: 260,
+    radiusX: "12rem",
+    radiusY: "6rem",
+    items: techs.slice(4),
+  },
+].filter((orbit) => orbit.items.length > 0);
+---
+
+<section id="hero" class={heroClass}>
+  <PatternBg />
+
+  <div class="z-10 relative items-center gap-16 lg:gap-4 grid lg:grid-cols-[minmax(0,1fr)_auto] mx-auto w-full max-w-7xl">
+    <HeroCard />
+
+    <div class="relative justify-self-center lg:justify-self-end place-items-center grid lg:mr-12 size-80">
+      <div
+        aria-hidden="true"
+        data-hero-orbit
+        class="hidden lg:block absolute inset-0 pointer-events-none"
+      >
+        {orbits.map((orbit) => (
+          <div
+            data-orbit
+            data-orbit-duration={orbit.duration}
+            data-orbit-phase={orbit.phase}
+            class="absolute inset-0"
+            style={`--orbit-rx:${orbit.radiusX}; --orbit-ry:${orbit.radiusY}; rotate:${orbit.rotate}deg`}
+          >
+            <svg
+              class="top-1/2 left-1/2 absolute w-[calc(var(--orbit-rx)*2)] h-[calc(var(--orbit-ry)*2)] overflow-visible text-white/25 -translate-x-1/2 -translate-y-1/2"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="50"
+                ry="50"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="5 8"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+
+            {orbit.items.map((tech, index) => {
+              const startAngle =
+                (360 / orbit.items.length) * index + orbit.phase;
+              const radians = (startAngle * Math.PI) / 180;
+              return (
+                <span
+                  data-orbit-item
+                  class="block top-1/2 left-1/2 absolute will-change-transform"
+                  style={`transform: translate3d(calc(var(--orbit-rx) * ${Math.cos(radians).toFixed(5)} - 50%), calc(var(--orbit-ry) * ${Math.sin(radians).toFixed(5)} - 50%), 0)`}
+                >
+                  <span
+                    class="place-items-center grid bg-gray-default shadow-black/40 shadow-lg border border-white/25 rounded-full size-11"
+                    style={`rotate:${-orbit.rotate}deg`}
+                  >
+                    <Icon
+                      name={tech.icon}
+                      aria-hidden="true"
+                      class:list={["size-5", techColor[tech.name]]}
+                    />
+                  </span>
+                  <span class="sr-only">{tech.name}</span>
+                </span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+
+      <CircularImg isAnimated class="z-10 relative" />
+    </div>
+  </div>
+</section>
+
+<script src="../../scripts/heroOrbit.ts"></script>

@@ -1,0 +1,96 @@
+---
+import { dict, DEFAULT_LANGUAGE } from "@/i18n";
+import cn from "@/utils";
+import { Icon } from "astro-icon/components";
+import UnderlineButton from "../UnderlineButton.astro";
+
+const t = dict[DEFAULT_LANGUAGE].components?.header;
+const openMenu = t?.openMenu ?? "Abrir menu";
+const closeMenu = t?.closeMenu ?? "Fechar menu";
+const navigation = t?.navigation ?? "Navegação principal";
+
+const ulClass = cn(
+  `hidden fixed overflow-hidden md:absolute md:top-1/2 md:left-1/2 md:flex flex-col md:flex-row p-6 md:p-0
+    justify-center items-center text-xl font-bold text-white font-cascadia-code space-y-4 md:space-y-0
+    md:gap-8 md:-translate-x-1/2 md:-translate-y-1/2`,
+);
+---
+
+<nav
+  aria-label={navigation}
+  data-i18n-attr="aria-label:components.header.navigation"
+  class="contents"
+>
+  <button
+    id="menu"
+    type="button"
+    aria-label={openMenu}
+    aria-expanded="false"
+    aria-controls="list-menu"
+    data-i18n-attr="aria-label:components.header.openMenu"
+    class="group relative flex max-md:order-2 h-6 w-8 cursor-pointer flex-col items-center justify-between p-0.5 md:hidden"
+  >
+    <span
+      aria-hidden="true"
+      class="from-purple-default to-purple-blue h-0.9 min-h-0.9 w-9/12 self-end rounded-full bg-linear-to-r transition-[width] duration-300 ease-in-out group-hover:w-full"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="from-purple-default to-purple-blue h-0.9 min-h-0.9 w-full self-end rounded-full bg-linear-to-r transition-[width] duration-300 ease-in-out group-hover:w-9/12"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="from-purple-default to-purple-blue h-0.9 min-h-0.9 w-full rounded-full bg-linear-to-r"
+    ></span>
+  </button>
+
+  <ul id="list-menu" class={ulClass}>
+    <li class="md:hidden">
+      <button
+        type="button"
+        data-menu-close
+        aria-label={closeMenu}
+        data-i18n-attr="aria-label:components.header.closeMenu"
+        class="flex size-9 items-center justify-center rounded-md"
+      >
+        <Icon
+          name="line-md:menu-to-close-transition"
+          aria-hidden="true"
+          class="size-6 text-gray-300 transition-colors duration-200 ease-in-out hover:text-purple-blue"
+        />
+      </button>
+    </li>
+    <li>
+      <UnderlineButton
+        id="li-home"
+        href="/#hero"
+        data-menu-link
+        data-i18n="components.header.home"
+      >
+        Início
+      </UnderlineButton>
+    </li>
+    <li>
+      <UnderlineButton
+        id="li-about-me"
+        href="/#about-me"
+        data-menu-link
+        data-i18n="components.header.about"
+      >
+        Sobre
+      </UnderlineButton>
+    </li>
+    <li>
+      <UnderlineButton
+        id="li-contact-me"
+        href="/#contact-me"
+        data-menu-link
+        data-i18n="components.header.contact"
+      >
+        Contato
+      </UnderlineButton>
+    </li>
+  </ul>
+</nav>
+
+<script src="../../scripts/menu.ts"></script>
